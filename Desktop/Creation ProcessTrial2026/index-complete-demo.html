@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creation Process - 美容師のための対話型学習システム</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Creation Process">
+    <meta name="msapplication-TileImage" content="images/icon-512.png">
+    <meta name="msapplication-TileColor" content="#8b5cf6">
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-purple-50 min-h-screen">
+    <!-- ヘッダー -->
+    <header class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div id="logo-home-btn" class="flex items-center space-x-3 cursor-pointer hover:opacity-80 transition-opacity">
+                    <i class="fas fa-magic text-3xl text-purple-600"></i>
+                    <h1 class="text-2xl font-bold text-gray-800">Creation Process</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- ウェルカムセクション -->
+        <section id="welcome-section" class="text-center mb-12">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">
+                    あなたの創作レベルを診断して<br>
+                    <span class="text-purple-600">最適な学習パス</span>を見つけましょう
+                </h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    コンテストやフォトコンテストで輝く作品を生み出すためのステップバイステップ学習システムです。<br>
+                    今のあなたのスキルレベルに合わせて、最適なモジュールから始められます。
+                </p>
+                <button id="start-diagnosis-btn" class="bg-purple-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-purple-700 transition-colors shadow-lg">
+                    <i class="fas fa-rocket mr-2"></i>
+                    診断を開始する
+                </button>
+            </div>
+        </section>
+
+        <!-- 診断セクション -->
+        <section id="diagnosis-section" class="hidden">
+            <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800">スキル診断</h3>
+                    <div class="text-sm text-gray-500">
+                        質問 <span id="current-question">1</span> / <span id="total-questions">7</span>
+                    </div>
+                </div>
+                
+                <!-- プログレスバー -->
+                <div class="w-full bg-gray-200 rounded-full h-2 mb-8">
+                    <div id="progress-bar" class="bg-purple-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                
+                <!-- 質問表示エリア -->
+                <div id="question-container">
+                    <!-- 質問がここに動的に表示される -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 結果セクション -->
+        <section id="result-section" class="hidden">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+                    <div class="text-center mb-8">
+                        <i class="fas fa-chart-line text-5xl text-purple-600 mb-4"></i>
+                        <h3 class="text-3xl font-bold text-gray-800 mb-4">診断結果</h3>
+                        <div id="result-summary" class="text-lg text-gray-600">
+                            <!-- 結果サマリーがここに表示される -->
+                        </div>
+                    </div>
+                    
+                    <div id="recommended-modules" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- 推奨モジュールがここに表示される -->
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <button id="restart-diagnosis-btn" class="bg-gray-500 text-white px-6 py-3 rounded-lg hover:bg-gray-600 transition-colors mr-4">
+                        <i class="fas fa-redo mr-2"></i>
+                        診断をやり直す
+                    </button>
+                    <button id="view-roadmap-btn" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                        <i class="fas fa-map mr-2"></i>
+                        完全なロードマップを見る
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ロードマップセクション -->
+        <section id="roadmap-section" class="hidden">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-4">Creation Process ロードマップ</h3>
+                    <p class="text-lg text-gray-600">全5つのステージで構成された包括的な学習プログラム</p>
+                </div>
+                
+                <div id="roadmap-container" class="space-y-8">
+                    <!-- ロードマップがここに表示される -->
+                </div>
+                
+                <div class="text-center mt-12">
+                    <button id="back-to-diagnosis-btn" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        診断に戻る
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- モジュール詳細セクション -->
+        <section id="module-detail-section" class="hidden">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <div id="module-detail-content">
+                        <!-- モジュール詳細がここに表示される -->
+                    </div>
+                    
+                    <div class="text-center mt-8">
+                        <button id="back-to-result-btn" class="bg-gray-500 text-white px-6 py-3 rounded-lg hover:bg-gray-600 transition-colors mr-4">
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            結果に戻る
+                        </button>
+                        <button id="mark-complete-btn" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors">
+                            <i class="fas fa-check mr-2"></i>
+                            このモジュールを完了する
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ワークシートセクション -->
+        <section id="worksheet-section" class="hidden">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <!-- ワークシートヘッダー -->
+                    <div class="text-center mb-8">
+                        <div class="stage-1 stage-icon mx-auto">
+                            <span class="font-bold">1</span>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800 mb-2">モジュール1 ワークシート</h3>
+                        <p class="text-lg text-gray-600">自分の感情や認識を把握する</p>
+                        <div class="bg-blue-50 rounded-lg p-4 mt-4">
+                            <p class="text-blue-800 text-sm">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                提出期限一杯使って結構ですが、早く仕上げて提出してもらっても結構です♪
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- プログレスバー -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-600">進捗</span>
+                            <span class="text-sm text-gray-500">
+                                マイルストーン <span id="current-milestone">1</span> / 3
+                            </span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div id="worksheet-progress-bar" class="bg-purple-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- ワークシートコンテンツ -->
+                    <div id="worksheet-content">
+                        <!-- ワークシートの質問がここに動的に表示される -->
+                    </div>
+                    
+                    <!-- ナビゲーションボタン -->
+                    <div class="flex justify-between mt-8">
+                        <button id="worksheet-back-btn" class="bg-gray-500 text-white px-6 py-3 rounded-lg hover:bg-gray-600 transition-colors" disabled>
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            前のマイルストーン
+                        </button>
+                        
+                        <div class="space-x-4">
+                            <button id="worksheet-save-btn" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                <i class="fas fa-save mr-2"></i>
+                                保存
+                            </button>
+                            <button id="worksheet-next-btn" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                                <i class="fas fa-arrow-right mr-2"></i>
+                                次のマイルストーン
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 戻るボタン -->
+                    <div class="text-center mt-8 pt-6 border-t">
+                        <button id="back-to-module-detail-btn" class="bg-gray-400 text-white px-6 py-3 rounded-lg hover:bg-gray-500 transition-colors">
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            モジュール詳細に戻る
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center">
+                <p class="text-gray-400">&copy; 2024 Creation Process. 美容師のための創作学習システム</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

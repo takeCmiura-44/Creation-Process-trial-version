@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creation Process - 管理ダッシュボード</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Noto Sans JP', sans-serif; }
+        .stat-card { transition: all 0.3s ease; }
+        .stat-card:hover { transform: translateY(-4px); }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- ヘッダー -->
+    <header class="bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-chart-line text-3xl"></i>
+                    <h1 class="text-2xl font-bold">Creation Process 管理ダッシュボード</h1>
+                </div>
+                <div class="text-sm">
+                    <span id="current-date"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- 統計サマリー -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- 総アクセス数 -->
+            <div class="stat-card bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-users text-2xl text-blue-600"></i>
+                    </div>
+                    <span class="text-sm text-gray-500">総アクセス</span>
+                </div>
+                <div class="text-3xl font-bold text-gray-800" id="total-sessions">---</div>
+                <div class="text-sm text-green-600 mt-2">
+                    <i class="fas fa-arrow-up"></i> <span id="sessions-growth">---</span>
+                </div>
+            </div>
+
+            <!-- 診断完了数 -->
+            <div class="stat-card bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-clipboard-check text-2xl text-purple-600"></i>
+                    </div>
+                    <span class="text-sm text-gray-500">診断完了</span>
+                </div>
+                <div class="text-3xl font-bold text-gray-800" id="diagnosis-completed">---</div>
+                <div class="text-sm text-blue-600 mt-2">
+                    完了率: <span id="diagnosis-rate">---</span>
+                </div>
+            </div>
+
+            <!-- Direction継続率 -->
+            <div class="stat-card bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-arrow-right text-2xl text-pink-600"></i>
+                    </div>
+                    <span class="text-sm text-gray-500">Direction継続</span>
+                </div>
+                <div class="text-3xl font-bold text-gray-800" id="direction-continue-rate">---</div>
+                <div class="text-sm text-pink-600 mt-2">
+                    <span id="direction-continued">---</span> / <span id="foundation-completed">---</span>
+                </div>
+            </div>
+
+            <!-- 問い合わせ数 -->
+            <div class="stat-card bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-envelope text-2xl text-green-600"></i>
+                    </div>
+                    <span class="text-sm text-gray-500">問い合わせ</span>
+                </div>
+                <div class="text-3xl font-bold text-gray-800" id="total-inquiries">---</div>
+                <div class="text-sm text-green-600 mt-2">
+                    未対応: <span id="pending-inquiries">---</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- チャート -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- ファネル分析 -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-filter mr-2"></i>
+                    コンバージョンファネル
+                </h3>
+                <canvas id="funnelChart" style="height: 300px;"></canvas>
+            </div>
+
+            <!-- 日次アクティビティ -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-calendar-alt mr-2"></i>
+                    日次アクティビティ (過去7日間)
+                </h3>
+                <canvas id="activityChart" style="height: 300px;"></canvas>
+            </div>
+        </div>
+
+        <!-- 問い合わせ種別 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- 問い合わせ種別分析 -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-pie-chart mr-2"></i>
+                    問い合わせ種別
+                </h3>
+                <canvas id="inquiryTypeChart" style="height: 300px;"></canvas>
+            </div>
+
+            <!-- 最近の問い合わせ -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-list mr-2"></i>
+                    最近の問い合わせ
+                </h3>
+                <div id="recent-inquiries" class="space-y-3">
+                    <div class="text-center text-gray-500 py-8">
+                        <div class="loading inline-block"></div>
+                        <p class="mt-2">読み込み中...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ユーザー分析詳細 -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-chart-bar mr-2"></i>
+                ユーザー行動分析
+            </h3>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">イベント</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">発生回数</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ユニークユーザー</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">平均時間</th>
+                        </tr>
+                    </thead>
+                    <tbody id="analytics-table" class="bg-white divide-y divide-gray-200">
+                        <!-- データがここに表示される -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- ローディングスタイル -->
+    <style>
+        .loading {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(139, 92, 246, 0.3);
+            border-radius: 50%;
+            border-top-color: #8b5cf6;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

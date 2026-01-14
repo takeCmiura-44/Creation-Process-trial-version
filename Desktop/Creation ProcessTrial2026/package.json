@@ -1,0 +1,21 @@
+{
+  "name": "creation-process",
+  "version": "1.0.0",
+  "description": "Creation Process - 美容師向け対話型学習システム",
+  "main": "index.html",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build required'"
+  },
+  "dependencies": {
+    "@sendgrid/mail": "^7.7.0"
+  },
+  "devDependencies": {},
+  "keywords": [
+    "education",
+    "hairstylist",
+    "learning-system"
+  ],
+  "author": "Creation Process Team",
+  "license": "MIT"
+}

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creation Process - 美容師のための対話型学習システム</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Creation Process">
+    <meta name="msapplication-TileImage" content="images/icon-512.png">
+    <meta name="msapplication-TileColor" content="#8b5cf6">
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-purple-50 min-h-screen">
+    <!-- ヘッダー -->
+    <header class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div id="logo-home-btn" class="flex items-center space-x-3 cursor-pointer hover:opacity-80 transition-opacity">
+                    <i class="fas fa-magic text-3xl text-purple-600"></i>
+                    <h1 class="text-2xl font-bold text-gray-800">Creation Process</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- ウェルカムセクション -->
+        <section id="welcome-section" class="text-center mb-12">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">
+                    あなたの創作レベルを診断して<br>
+                    <span class="text-purple-600">最適な学習パス</span>を見つけましょう
+                </h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    これはアナタが生み出したい頭と心にあるモノを具現化するために<br>
+                    ステップバイステップで学ぶ学習システムです。<br>
+                    今のあなたのスキルレベルに合わせて、最適なモジュールから始められます。
+                </p>
+                <!-- 続きから再開ボタン（デフォルトは非表示） -->
+                <button id="resume-btn" class="bg-green-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-green-700 transition-colors shadow-lg mb-4 hidden">
+                    <i class="fas fa-redo mr-2"></i>
+                    前回の続きから入力する
+                </button>
+                
+                <!-- 診断開始ボタン -->
+                <button id="start-diagnosis-btn" class="bg-purple-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-purple-700 transition-colors shadow-lg">
+                    <i class="fas fa-rocket mr-2"></i>
+                    診断を開始する
+                </button>
+            </div>
+        </section>
+
+        <!-- 診断セクション -->
+        <section id="diagnosis-section" class="hidden">
+            <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800">あなたの現状診断</h3>
+                    <div class="text-sm text-gray-500">
+                        質問 <span id="current-question">1</span> / <span id="total-questions">7</span>
+                    </div>
+                </div>
+                
+                <!-- プログレスバー -->
+                <div class="w-full bg-gray-200 rounded-full h-2 mb-8">
+                    <div id="progress-bar" class="bg-purple-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                
+                <!-- 質問表示エリア -->
+                <div id="question-container">
+                    <!-- 質問がここに動的に表示される -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 結果セクション（無料版では使用しない） -->
+        <section id="result-section" class="hidden">
+            <!-- 無料版では診断後に直接Foundationへ遷移 -->
+        </section>
+
+        <!-- ロードマップセクション -->
+        <section id="roadmap-section" class="hidden">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-8">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-4">Creation Process ロードマップ</h3>
+                    <p class="text-lg text-gray-600 mb-6">全5つのステージで構成された包括的な学習プログラム</p>
+                    <button id="inquire-from-top-btn" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg transform hover:scale-105">
+                        <i class="fas fa-envelope mr-2"></i>
+                        完全版について問い合わせる
+                    </button>
+                </div>
+                
+                <div id="roadmap-container" class="space-y-8">
+                    <!-- ロードマップがここに表示される -->
+                </div>
+                
+                <div class="text-center mt-12">
+                    <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-8 mb-8">
+                        <h4 class="text-2xl font-bold text-gray-800 mb-4">
+                            🎓 完全版 Creation Process で学びませんか？
+                        </h4>
+                        <p class="text-gray-700 mb-6">
+                            全5ステージの包括的なプログラムで、<br>
+                            コンテストで輝く作品を生み出すスキルを身につけましょう。
+                        </p>
+                        <button id="inquire-full-course-btn" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg">
+                            <i class="fas fa-envelope mr-2"></i>
+                            完全版について問い合わせる
+                        </button>
+                    </div>
+                    
+                    <button id="back-to-home-final-btn" class="bg-gray-400 text-white px-6 py-3 rounded-lg hover:bg-gray-500 transition-colors">
+                        <i class="fas fa-home mr-2"></i>
+                        トップに戻る
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- モジュール詳細セクション -->
+        <section id="module-detail-section" class="hidden">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <div id="module-detail-content">
+                        <!-- モジュール詳細がここに表示される -->
+                    </div>
+                    
+                    <div class="text-center mt-8">
+                        <button id="back-to-result-btn" class="bg-gray-500 text-white px-6 py-3 rounded-lg hover:bg-gray-600 transition-colors mr-4">
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            結果に戻る
+                        </button>
+                        <button id="mark-complete-btn" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors">
+                            <i class="fas fa-check mr-2"></i>
+                            このモジュールを完了する
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 問い合わせフォームセクション -->
+        <section id="inquiry-section" class="hidden">
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-envelope text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800 mb-2">完全版について問い合わせる</h3>
+                        <p class="text-gray-600">
+                            Creation Process完全版に関するご質問や<br>
+                            受講のお申し込みについてお気軽にお問い合わせください
+                        </p>
+                    </div>
+
+                    <form id="inquiry-form" action="https://formsubmit.co/creation-process.01@gmail.com" method="POST" class="space-y-6">
+                        <!-- FormSubmit 設定 -->
+                        <input type="hidden" name="_subject" value="【Creation Process】新規お問い合わせ">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        
+                        <div>
+                            <label for="inquiry-name" class="block text-sm font-medium text-gray-700 mb-2">
+                                お名前 <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="inquiry-name" name="name" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                                placeholder="山田 太郎">
+                        </div>
+
+                        <div>
+                            <label for="inquiry-email" class="block text-sm font-medium text-gray-700 mb-2">
+                                メールアドレス <span class="text-red-500">*</span>
+                            </label>
+                            <input type="email" id="inquiry-email" name="email" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                                placeholder="example@email.com">
+                        </div>
+
+                        <div>
+                            <label for="inquiry-phone" class="block text-sm font-medium text-gray-700 mb-2">
+                                電話番号
+                            </label>
+                            <input type="tel" id="inquiry-phone" name="phone"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                                placeholder="090-1234-5678">
+                        </div>
+
+                        <div>
+                            <label for="inquiry-instagram" class="block text-sm font-medium text-gray-700 mb-2">
+                                Instagram ID
+                            </label>
+                            <div class="flex">
+                                <span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 text-gray-500">
+                                    @
+                                </span>
+                                <input type="text" id="inquiry-instagram" name="instagram"
+                                    class="flex-1 px-4 py-3 border border-gray-300 rounded-r-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                                    placeholder="your_instagram_id">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="inquiry-type" class="block text-sm font-medium text-gray-700 mb-2">
+                                問い合わせ種別 <span class="text-red-500">*</span>
+                            </label>
+                            <select id="inquiry-type" name="inquiry_type" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                <option value="">選択してください</option>
+                                <option value="course_info">講座内容について</option>
+                                <option value="enrollment">受講申し込み</option>
+                                <option value="pricing">料金について</option>
+                                <option value="other">その他</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="inquiry-message" class="block text-sm font-medium text-gray-700 mb-2">
+                                お問い合わせ内容 <span class="text-red-500">*</span>
+                            </label>
+                            <textarea id="inquiry-message" name="message" rows="6" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-y"
+                                placeholder="ご質問やご要望をお書きください"></textarea>
+                        </div>
+
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                            <p class="text-sm text-blue-800">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                送信いただいた内容は、24時間以内にご返信いたします。
+                            </p>
+                        </div>
+
+                        <div class="flex space-x-4">
+                            <button type="button" id="inquiry-back-btn"
+                                class="flex-1 bg-gray-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-600 transition-colors">
+                                <i class="fas fa-arrow-left mr-2"></i>
+                                戻る
+                            </button>
+                            <button type="submit" id="inquiry-submit-btn"
+                                class="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                送信する
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ワークシートセクション -->
+        <section id="worksheet-section" class="hidden">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <!-- ワークシートヘッダー -->
+                    <div class="text-center mb-8">
+                        <div class="stage-1 stage-icon mx-auto">
+                            <span class="font-bold">1</span>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-800 mb-2">モジュール1 ワークシート</h3>
+                        <p class="text-lg text-gray-600">自分の感情や認識を把握する</p>
+
+                    </div>
+
+                    <!-- プログレスバー -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-600">進捗</span>
+                            <span class="text-sm text-gray-500">
+                                マイルストーン <span id="current-milestone">1</span> / 3
+                            </span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div id="worksheet-progress-bar" class="bg-purple-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- ワークシートコンテンツ -->
+                    <div id="worksheet-content">
+                        <!-- ワークシートの質問がここに動的に表示される -->
+                    </div>
+                    
+                    <!-- ナビゲーションボタン -->
+                    <div class="flex justify-between mt-8">
+                        <button id="worksheet-back-btn" class="bg-gray-500 text-white px-6 py-3 rounded-lg hover:bg-gray-600 transition-colors" disabled>
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            前のマイルストーン
+                        </button>
+                        
+                        <div class="space-x-4">
+                            <button id="worksheet-save-btn" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                <i class="fas fa-save mr-2"></i>
+                                保存
+                            </button>
+                            <button id="worksheet-next-btn" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                                <i class="fas fa-arrow-right mr-2"></i>
+                                次のマイルストーン
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 戻るボタン -->
+                    <div class="text-center mt-8 pt-6 border-t">
+                        <button id="back-to-module-detail-btn" class="bg-gray-400 text-white px-6 py-3 rounded-lg hover:bg-gray-500 transition-colors">
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            モジュール詳細に戻る
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center">
+                <p class="text-gray-400">&copy; 2024 Creation Process. 美容師のための創作学習システム</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="email-templates.js"></script>
+    <script src="js/ab-testing.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
